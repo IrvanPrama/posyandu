@@ -43,7 +43,7 @@ class PembelianResource extends Resource
         // Default kalau tidak login (harusnya nggak terjadi di Filament)
         return $query->whereRaw('1=0');
     }
-    
+
     public static function form(Form $form): Form
     {
         return $form
@@ -65,19 +65,29 @@ class PembelianResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('qty')
-                ->label('Qty')
+                    ->label('Qty')
                     ->required()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('satuan')
                 ->label('Satuan')
                     ->required()
                     ->maxLength(255),
-                    Forms\Components\TextInput::make('harga')
-                ->label('Harga')
+                Forms\Components\TextInput::make('harga')
+                    ->label('Harga')
                     ->required()
-                    ->numeric(),
+                    ->numeric()
+                    ->reactive()
+                    ->afterStateUpdated(function ($state, callable $set, $get) {
+                        $subtotal = ($get('qty') ?? 0) * ($state ?? 0);
+                        $set('total', $subtotal);
+
+                        // hitung ulang total semua item
+                        $items = $get('../../items'); // ambil semua item repeater
+                        $grandTotal = collect($items)->sum('total');
+                        $set('../../total', $grandTotal);
+                    }),
                 Forms\Components\TextInput::make('total')
-                ->label('Total')
+                    ->label('Total')
                     ->required()
                     ->numeric(),
             ]);

@@ -45,7 +45,7 @@
         <tr>
             <td width="120">Nomor</td>
             <td width="10">:</td>
-            <td>{{ $surat->nomor }}</td>
+            <td>{{ $surat->nomor_1 }}/{{ $surat->nomor_2 }}/{{ $surat->nomor_3 }}/{{ $surat->nomor_4 }}/{{ $surat->nomor_5 }} </td>
             <td>Kepada :</td>
         </tr>
         <tr>

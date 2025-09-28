@@ -57,36 +57,41 @@ class SuratResource extends Resource
 
                 Forms\Components\TextInput::make('nama_pihak2')
                     ->maxLength(255)
-                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
-                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
-                    ->required(fn () => auth()->check() && auth()->user()->role === 0),
+                    // ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
+                    // ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
+                    // ->required(fn () => auth()->check() && auth()->user()->role === 0)
+                    ,
 
                 Forms\Components\TextInput::make('banjar')
                     ->maxLength(255)
-                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
-                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
-                    ->required(fn () => auth()->check() && auth()->user()->role === 0),
+                    // ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
+                    // ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
+                    // ->required(fn () => auth()->check() && auth()->user()->role === 0)
+                    ,
 
                 Forms\Components\TextInput::make('keterangan')  
                     ->maxLength(255)
-                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
-                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
-                    ->required(fn () => auth()->check() && auth()->user()->role === 0),
+                    // ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
+                    // ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
+                    // ->required(fn () => auth()->check() && auth()->user()->role === 0)
+                    ,
 
                 Forms\Components\DatePicker::make('tgl')
-                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
-                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
-                    ->required(fn () => auth()->check() && auth()->user()->role === 1), // wajib hanya kalau admin,
+                    // ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
+                    // ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
+                    // ->required(fn () => auth()->check() && auth()->user()->role === 1)
+                    , // wajib hanya kalau admin,
                 Forms\Components\TimePicker::make('waktu')
-                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
-                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
-                    ->required(fn () => auth()->check() && auth()->user()->role === 1) // wajib hanya kalau admin
-                    ->seconds(false),
+                    // ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
+                    // ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
+                    // ->required(fn () => auth()->check() && auth()->user()->role === 1) // wajib hanya kalau admin
+                    ->seconds(false)
+        ,
                 Forms\Components\TextInput::make('petugas')
                     ->required()
                     ->maxLength(255)
-                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
-                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
+                    // ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
+                    // ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
                     ->required(fn () => auth()->check() && auth()->user()->role === 1), // wajib hanya kalau admin
             ]);
     }

@@ -100,8 +100,20 @@ class HasilResource extends Resource
                     ->required()
                     ->numeric(),
                 Forms\Components\TextInput::make('tb')
+                    ->label('Tinggi Badan (cm)')
                     ->required()
-                    ->numeric(),
+                    ->numeric()
+                    ->reactive()
+                    ->afterStateUpdated(function ($state, callable $set, $get) {
+                        $m = ($state ?? 0) / 100; // konversi cm ke meter
+                        $imt = ($get('bb') ?? 0) / ($m * $m);
+                        $set('imt', $imt);
+
+                        // hitung ulang total semua item
+                        $items = $get('../../items'); // ambil semua item repeater
+                        $grandIMT = collect($items)->sum('imt');
+                        $set('../../imt', $grandIMT);
+                    }),
                 Forms\Components\TextInput::make('ttd')
                     ->required()
                     ->numeric(),

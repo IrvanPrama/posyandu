@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\RemajaResource\Pages;
 use App\Filament\Resources\RemajaResource\RelationManagers;
 use App\Models\Remaja;
+use App\Models\Banjar;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -29,13 +30,20 @@ class RemajaResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\Select::make('banjar')
-                ->options(
-                    \App\Models\Banjar::query()
-                        ->select('nama_banjar')
-                        ->distinct()
-                        ->pluck('nama_banjar', 'nama_banjar')
-                        ->toArray()
-                    )
+                 ->options(function () {
+                    if (auth()->check() && auth()->user()->role === 0) {
+                        // Role 0 → tampilkan semua remaja
+                        return \App\Models\Banjar::pluck('nama_banjar', 'nama_banjar');
+                    }
+
+                    if (auth()->check()) {
+                        // Selain role 0 → filter sesuai banjar user
+                        return \App\Models\Banjar::where('nama_banjar', auth()->user()->banjar)
+                            ->pluck('nama_banjar', 'nama_banjar');
+                    }
+
+                    return [];
+                })
                     ->required(),
                 Forms\Components\TextInput::make('nik')
                 ->label('NIK')

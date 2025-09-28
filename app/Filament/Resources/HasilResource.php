@@ -50,7 +50,20 @@ class HasilResource extends Resource
             ->schema([
                 Forms\Components\Select::make('nik')
                     ->label('NIK')
-                    ->options(Remaja::pluck('nik', 'nik')) // key & value nik
+                        ->options(function () {
+                            if (auth()->check() && auth()->user()->role === 0) {
+                                // Role 0 → tampilkan semua remaja
+                                return \App\Models\Remaja::pluck('nik', 'nik');
+                            }
+
+                            if (auth()->check()) {
+                                // Selain role 0 → filter sesuai banjar user
+                                return \App\Models\Remaja::where('banjar', auth()->user()->banjar)
+                                    ->pluck('nik', 'nik');
+                            }
+
+                            return [];
+                        })
                     ->searchable()
                     ->reactive()
                     ->afterStateUpdated(function ($state, callable $set) {

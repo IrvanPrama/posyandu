@@ -100,8 +100,17 @@ class SuratResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('nomor')
-                    ->searchable(),
+                Tables\Columns\TextColumn::make('nomor_1')
+    ->label('Nomor')
+    ->getStateUsing(fn ($record) => implode('/', [
+        $record->nomor_1,
+        $record->nomor_2,
+        $record->nomor_3,
+        $record->nomor_4,
+        $record->nomor_5,
+    ]))
+    ->searchable()
+    ->sortable(),
                 Tables\Columns\TextColumn::make('nama_pihak2')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('banjar')

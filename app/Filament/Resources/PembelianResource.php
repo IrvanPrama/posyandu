@@ -24,18 +24,38 @@ class PembelianResource extends Resource
     protected static ?string $navigationLabel = 'Pembelian PMT';
     protected static ?string $pluralLabel = 'Pembelian PMT';
     protected static ?string $label = 'Pembelian'; 
+
+    // Query untuk list data sesuai banjar user login
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        // Jika user login role = 0 (admin), tampilkan semua
+        if (auth()->check() && auth()->user()->role === 0) {
+            return $query;
+        }
+
+        // Selain role 0 → filter berdasarkan banjar user
+        if (auth()->check()) {
+            return $query->where('banjar', auth()->user()->banjar);
+        }
+
+        // Default kalau tidak login (harusnya nggak terjadi di Filament)
+        return $query->whereRaw('1=0');
+    }
+    
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Select::make('banjar')
-                ->options(
-                    \App\Models\Banjar::query()
-                        ->select('nama_banjar')
-                        ->distinct()
-                        ->pluck('nama_banjar', 'nama_banjar')
-                        ->toArray()
-                    )
+                Forms\Components\TextInput::make('banjar')
+                ->default(function () {
+                    if (auth()->check()) {
+                        return auth()->user()->banjar;
+                    }
+                    return '';
+                })
+                ->readonly()
                     ->required(),
                 Forms\Components\DatePicker::make('waktu_posyandu')
                     ->label('Tanggal Posyandu')

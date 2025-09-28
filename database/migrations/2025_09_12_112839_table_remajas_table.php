@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('no');
             $table->string('banjar');
             $table->string('nik');
-            $table->string('nama');
+            $table->string('nama_remaja');
             $table->string('tgl_lahir');
             $table->enum('jenis_kelamin', ['Laki-laki', 'Perempuan']);
             $table->timestamps();

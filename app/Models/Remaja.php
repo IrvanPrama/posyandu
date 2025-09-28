@@ -20,7 +20,7 @@ class Remaja extends Model
             'no',
             'banjar',
             'nik',
-            'nama',
+            'nama_remaja',
             'tgl_lahir',
             'jenis_kelamin',
         ];

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('id_remaja')->constrained('remajas')->onDelete('cascade');
             $table->string('banjar');
             $table->string('nik');
-            $table->string('nama');
+            $table->string('nama_remaja');
             $table->string('tgl_posyandu');
             $table->decimal('bb');
             $table->decimal('tb');

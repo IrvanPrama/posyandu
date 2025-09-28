@@ -43,17 +43,36 @@ class HasilResource extends Resource
 
 
     // Sembunyikan menu untuk role 2
-     public static function getNavigationItems(): array
-    {
-        // Kalau login role = 2, jangan tampilkan menu
-         if (auth()->check() && in_array(auth()->user()->role, [1, 3])) {
-            return parent::getNavigationItems();
-        }
+    //  public static function getNavigationItems(): array
+    // {
+    //     // Kalau login role = 2, jangan tampilkan menu
+    //      if (auth()->check() && in_array(auth()->user()->role, [1, 2])) {
+    //         return parent::getNavigationItems();
+    //     }
 
-        // Selain role 1 & 3, menu disembunyikan
-        return [];
+    //     // Selain role 1 & 3, menu disembunyikan
+    //     return [];
 
+    // }
+
+    public static function getEloquentQuery(): Builder
+{
+    $query = parent::getEloquentQuery();
+
+    // Jika user login role = 0 (admin), tampilkan semua
+    if (auth()->check() && auth()->user()->role === 0) {
+        return $query;
     }
+
+    // Selain role 0 → filter berdasarkan banjar user
+    if (auth()->check()) {
+        return $query->where('banjar', auth()->user()->banjar);
+    }
+
+    // Default kalau tidak login (harusnya nggak terjadi di Filament)
+    return $query->whereRaw('1=0');
+}
+
 
     public static function form(Form $form): Form
     {

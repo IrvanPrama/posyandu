@@ -35,26 +35,59 @@ class SuratResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('nomor')
-                    ->required()
-                    ->maxLength(255),
+                Forms\Components\Group::make([
+                        Forms\Components\TextInput::make('nomor_1')
+                        ->label('Nomor Surat')
+                        ->required(),
+                        Forms\Components\TextInput::make('nomor_2')
+                        ->label('')
+                        ->required(),
+                        Forms\Components\TextInput::make('nomor_3')
+                        ->label('')
+                        ->required(),
+                        Forms\Components\TextInput::make('nomor_4')
+                        ->label('')
+                        ->required(),
+                        Forms\Components\TextInput::make('nomor_5')
+                        ->label('')
+                        ->required(),
+                ])
+                ->columns(5)
+                ->extraAttributes(['class' => 'flex items-center gap-2 w-full']),
+
                 Forms\Components\TextInput::make('nama_pihak2')
-                    ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
+                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
+                    ->required(fn () => auth()->check() && auth()->user()->role === 0),
+
                 Forms\Components\TextInput::make('banjar')
-                    ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
+                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
+                    ->required(fn () => auth()->check() && auth()->user()->role === 0),
+
+                Forms\Components\TextInput::make('keterangan')  
+                    ->maxLength(255)
+                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 0) // hidden kecuali admin (role=0)
+                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 0) // disabled kecuali admin (role=0)
+                    ->required(fn () => auth()->check() && auth()->user()->role === 0),
+
                 Forms\Components\DatePicker::make('tgl')
-                    ->required(),
+                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
+                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
+                    ->required(fn () => auth()->check() && auth()->user()->role === 1), // wajib hanya kalau admin,
                 Forms\Components\TimePicker::make('waktu')
-                    ->required()
+                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
+                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
+                    ->required(fn () => auth()->check() && auth()->user()->role === 1) // wajib hanya kalau admin
                     ->seconds(false),
                 Forms\Components\TextInput::make('petugas')
                     ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('keterangan')
-                    ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->hidden(fn () => ! auth()->check() || auth()->user()->role !== 1) // hidden kecuali admin (role=0)
+                    ->disabled(fn () => ! auth()->check() || auth()->user()->role !== 1) // disabled kecuali admin (role=0)
+                    ->required(fn () => auth()->check() && auth()->user()->role === 1), // wajib hanya kalau admin
             ]);
     }
 

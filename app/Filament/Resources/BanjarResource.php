@@ -16,6 +16,12 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BanjarResource extends Resource
 {
+    // Hanya bisa diakses role = 0
+    // public static function canAccess(): bool
+    // {
+    //     return auth()->user()->role === 0;
+    // }
+
     protected static ?string $model = Banjar::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';

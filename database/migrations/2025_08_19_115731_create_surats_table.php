@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('surats', function (Blueprint $table) {
             $table->id();
-            $table->string('nomor');
+            $table->string('nomor_1');
+            $table->string('nomor_2');
+            $table->string('nomor_3');
+            $table->string('nomor_4');
+            $table->string('nomor_5');
             $table->string('nama_pihak2');
             $table->string('banjar');
             $table->string('tgl');

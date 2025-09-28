@@ -8,6 +8,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListSurats extends ListRecords
 {
+    
     protected static string $resource = SuratResource::class;
 
     protected function getHeaderActions(): array

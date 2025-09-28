@@ -23,55 +23,25 @@ class HasilResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    // Middleware untuk pelarangan role 2 untuk akses
-    // public static function canAccess(): bool
-    // {
-    //     return auth()->user()->role !== 2;
-    // }
 
-    // Middleware hanya role 2 boleh akses
-    // public static function canAccess(): bool
-    // {
-    //     return auth()->user()->role === 2;
-    // }
-
-    // Middleware untuk akses hanya oleh role 1 dan 3
-    // public static function canAccess(): bool
-    // {
-    //     return auth()->check() && in_array(auth()->user()->role, [1, 3]);
-    // }
-
-
-    // Sembunyikan menu untuk role 2
-    //  public static function getNavigationItems(): array
-    // {
-    //     // Kalau login role = 2, jangan tampilkan menu
-    //      if (auth()->check() && in_array(auth()->user()->role, [1, 2])) {
-    //         return parent::getNavigationItems();
-    //     }
-
-    //     // Selain role 1 & 3, menu disembunyikan
-    //     return [];
-
-    // }
-
+    // Query untuk list data sesuai banjar user login
     public static function getEloquentQuery(): Builder
-{
-    $query = parent::getEloquentQuery();
+    {
+        $query = parent::getEloquentQuery();
 
-    // Jika user login role = 0 (admin), tampilkan semua
-    if (auth()->check() && auth()->user()->role === 0) {
-        return $query;
+        // Jika user login role = 0 (admin), tampilkan semua
+        if (auth()->check() && auth()->user()->role === 0) {
+            return $query;
+        }
+
+        // Selain role 0 → filter berdasarkan banjar user
+        if (auth()->check()) {
+            return $query->where('banjar', auth()->user()->banjar);
+        }
+
+        // Default kalau tidak login (harusnya nggak terjadi di Filament)
+        return $query->whereRaw('1=0');
     }
-
-    // Selain role 0 → filter berdasarkan banjar user
-    if (auth()->check()) {
-        return $query->where('banjar', auth()->user()->banjar);
-    }
-
-    // Default kalau tidak login (harusnya nggak terjadi di Filament)
-    return $query->whereRaw('1=0');
-}
 
 
     public static function form(Form $form): Form
@@ -87,7 +57,7 @@ class HasilResource extends Resource
                         $remaja = Remaja::where('nik', $state)->first();
                         if ($remaja) {
                             $set('id_remaja', $remaja->id);
-                            $set('nama_remaja', $remaja->nama);
+                            $set('nama_remaja', $remaja->nama_remaja);
                             $set('banjar', $remaja->banjar);
                         }
                     })

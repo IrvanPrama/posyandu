@@ -21,6 +21,19 @@ class UserResource extends Resource
     protected static ?string $navigationLabel = 'Daftar User';
     protected static ?string $pluralLabel = 'Daftar User';    
     protected static ?string $label = 'User';  
+
+    // Sembunyikan menu untuk role 2
+     public static function getNavigationItems(): array
+    {
+        // Kalau login role selain 0, jangan tampilkan menu
+         if (auth()->user()->role === 0) {
+            return parent::getNavigationItems();
+        }
+
+        // Selain role 1 & 3, menu disembunyikan
+        return [];
+
+    }
     public static function form(Form $form): Form
     {
         return $form
@@ -31,6 +44,13 @@ class UserResource extends Resource
                 Forms\Components\TextInput::make('email')
                     ->email()
                     ->required()
+                    ->maxLength(255),
+                Forms\Components\TextInput::make('role')
+                    ->required()
+                    ->numeric()
+                    ->default(1)
+                    ->minValue(1),
+                Forms\Components\TextInput::make('banjar')
                     ->maxLength(255),
                 Forms\Components\DateTimePicker::make('email_verified_at'),
                 Forms\Components\TextInput::make('password')
@@ -48,6 +68,10 @@ class UserResource extends Resource
                  ->label('Nama Pengguna')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('role')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('banjar')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email_verified_at')
                     ->dateTime()
